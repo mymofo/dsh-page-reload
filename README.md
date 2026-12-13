@@ -2,6 +2,8 @@
 
 在 DSH 会话标题栏加一个「↻ 刷新」（搜索左边）：点一下重载界面，会话与插件状态从磁盘重扫，不用关掉应用。
 
+One click to reload the DSH UI: sessions and plugin state are re-read from disk.
+
 ![标题栏里的刷新键](assets/screenshot-1.png)
 ![悬停提示](assets/screenshot-2.png)
 
