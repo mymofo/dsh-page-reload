@@ -2,7 +2,6 @@
 
 在 DSH 会话标题栏加一个「↻ 刷新」（搜索左边）：点一下重载界面，会话与插件状态从磁盘重扫，不用关掉应用。
 
-One click to reload the DSH UI — sessions, workspace and plugin state are re-read from disk.
 
 ![标题栏里的刷新键](assets/screenshot-1.png)
 ![悬停提示](assets/screenshot-2.png)
@@ -34,10 +33,8 @@ One click to reload the DSH UI — sessions, workspace and plugin state are re-r
 ## 开发
 
 ```bash
-git clone https://github.com/mymofo/dsh-page-reload
 # 改 client.js 刷页面即可，改 index.js 需重启 DSH
 ```
 
 ## License
 
-MIT · [@mymofo](https://github.com/mymofo)
