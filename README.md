@@ -49,6 +49,16 @@ plugin_manager remove_bundle dsh-page-reload
 - 需要 DSH `>= 0.3.0-rc.1`（`conversation.session.header.utilities` 槽位从 0.3 起提供）。
 - 只在有会话的页面显示；空白「新会话」页没有那排图标，按钮也不在。
 
+## 更新日志
+
+### 最新变更
+
+- **1.0.3**（2026-12-14）悬停提示跟随应用语言（修 `locale` 注入与字典注册），中文环境显示中文。
+- **1.0.2**（2026-12-13）上架插件市场：`dsh.bundle`、图标、截图（含悬停实拍）。
+- **1.0.1**（2026-12-13）客户端 id 与包名对齐，修 bundle 后按钮消失。
+
+完整历史见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/mymofo/dsh-page-reload/releases)。
+
 ## License
 
 MIT
