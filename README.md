@@ -16,9 +16,6 @@ A tiny plugin for DeepSeek Harness that puts a **↻ Refresh** button in the ses
 
 ## 截图
 
-![刷新按钮在标题栏](docs/images/header.png)
-
-
 ![screenshot](assets/screenshot-1.png)
 ![screenshot](assets/screenshot-2.png)
 
