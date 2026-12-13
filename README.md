@@ -50,7 +50,7 @@ plugin_manager install_bundle dsh-page-reload
       config: {}
 ```
 
-安装后在「设置 → 插件」里能看到「刷新按钮」，可随时禁用。
+安装后在左侧栏「插件 → 已安装」里能看到「刷新按钮」，可随时禁用（After install: left sidebar → Plugins → Installed）。
 
 ## 卸载
 
