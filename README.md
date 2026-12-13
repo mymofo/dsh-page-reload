@@ -59,3 +59,4 @@ MIT
 会话标题栏最左侧那枚刷新键，就在搜索图标的左边。
 
 ![screenshot](assets/screenshot-1.png)
+![screenshot](assets/screenshot-2.png)
