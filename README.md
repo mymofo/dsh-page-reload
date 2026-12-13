@@ -52,3 +52,8 @@ plugin_manager remove_bundle dsh-page-reload
 ## License
 
 MIT
+
+
+## 截图 / Screenshots
+
+![screenshot](assets/screenshot-1.png)
