@@ -102,23 +102,17 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots'],
+      inject: ['slots', 'locale'],
       apply: function (ctx) {
-        var locale = typeof ctx.get === 'function' ? ctx.get('locale') : undefined
+        var locale = (ctx && ctx.locale) || (typeof ctx.get === 'function' ? ctx.get('locale') : undefined)
         var t = fallbackTranslate()
 
         if (locale && typeof locale.register === 'function') {
           ctx.effect(function () {
-            var disposeZh = locale.register(NS, 'zh', {
-              title: '刷新页面（重新加载界面与会话列表）',
+            return locale.register(NS, {
+              zh: { title: '刷新页面（重新加载界面与会话列表）' },
+              en: { title: 'Reload the page (refreshes the UI and the session list)' },
             })
-            var disposeEn = locale.register(NS, 'en', {
-              title: 'Reload the page (refreshes the UI and the session list)',
-            })
-            return function () {
-              disposeZh()
-              disposeEn()
-            }
           })
           if (typeof locale.bind === 'function') {
             var bound = locale.bind(NS)
