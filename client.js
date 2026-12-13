@@ -1,29 +1,29 @@
 /**
- * dsh-refresh-button — client half.
+ * dsh-page-reload — client half.
  *
  * 会话标题栏右侧的图标组里多一个「↻ 刷新」按钮：点一下重新加载整个页面，
  * 会话列表、工作区、设置都会从磁盘和 Host 重新拉一遍。
  * 桌面端原本没有刷新入口（F5 / Ctrl+R 都未绑定），这个按钮补上这一操作。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-refresh-button',
+  id: 'dsh-page-reload',
   factory: function (require) {
     'use strict'
 
     var React = require('react')
     var h = React.createElement
-    var NS = 'dsh-refresh-button'
+    var NS = 'dsh-page-reload'
     var SPIN_MS = 220
 
     var CSS = [
-      '.dsh-refresh-button{display:inline-flex;align-items:center;justify-content:center;',
+      '.dsh-page-reload{display:inline-flex;align-items:center;justify-content:center;',
       'width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;',
       'color:var(--dsw-alias-label-secondary);cursor:pointer;',
       'transition:background .12s ease,color .12s ease}',
-      '.dsh-refresh-button:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
-      '.dsh-refresh-button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}',
-      '.dsh-refresh-button[data-spinning="true"]{cursor:progress}',
-      '.dsh-refresh-button[data-spinning="true"] svg{animation:dsh-refresh-spin .5s linear infinite}',
+      '.dsh-page-reload:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
+      '.dsh-page-reload:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}',
+      '.dsh-page-reload[data-spinning="true"]{cursor:progress}',
+      '.dsh-page-reload[data-spinning="true"] svg{animation:dsh-refresh-spin .5s linear infinite}',
       '@keyframes dsh-refresh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
     ].join('')
 
@@ -79,7 +79,7 @@ window.__ModuleLoader__.load({
           'button',
           {
             type: 'button',
-            className: 'dsh-refresh-button',
+            className: 'dsh-page-reload',
             'data-spinning': spinning ? 'true' : 'false',
             title: label,
             'aria-label': label,
@@ -135,7 +135,7 @@ window.__ModuleLoader__.load({
           return ctx.slots.register(
             {
               name: 'conversation.session.header.utilities',
-              id: 'dsh-refresh-button',
+              id: 'dsh-page-reload',
               order: -20,
             },
             Bound,
