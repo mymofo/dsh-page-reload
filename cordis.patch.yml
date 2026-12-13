@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-page-reload
+      name: dsh-page-reload
+      config: {}

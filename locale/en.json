@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Refresh button",
+    "description": "Adds a Refresh button to the session header icon row: one click reloads the whole UI so session lists and workspace state are re-scanned from disk. The desktop app has no native refresh entry and F5 / Ctrl+R are unbound.",
+    "detail": "docs/DETAIL.md"
+  }
+}
