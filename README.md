@@ -9,11 +9,13 @@ One click to reload the DSH UI: sessions and plugin state are re-read from disk.
 
 ## 更新日志 / Changelog
 
+- **1.0.5**（12-14）README 更新日志补齐到 1.0.4
+- **1.0.4**（12-14）npm 包补齐 `screenshots.json`、`assets/` 与 `CHANGELOG.md`
 - **1.0.3**（12-14）悬停提示跟随应用语言
 - **1.0.2**（12-13）上架插件市场：`dsh.bundle`、图标、截图
 - **1.0.1**（12-13）客户端模块 id 与包名对齐，修 bundle 后按钮消失
 
-*1.0.3 — tooltip follows the app language. 1.0.2 — marketplace listing. 1.0.1 — client module id matches the package name, fixing a missing button.*
+*1.0.5 — README changelog synced through 1.0.4. 1.0.4 — npm package now includes screenshots.json, assets/ and CHANGELOG.md. 1.0.3 — tooltip follows the app language. 1.0.2 — marketplace listing. 1.0.1 — client module id matches the package name, fixing a missing button.*
 
 [完整日志 / Full changelog →](CHANGELOG.md)
 
