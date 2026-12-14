@@ -1,6 +1,6 @@
 {
   "name": "dsh-page-reload",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": false,
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,10 @@
     "locale/*.json",
     "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "screenshots.json",
+    "assets",
+    "CHANGELOG.md"
   ],
   "keywords": [
     "dsh",
