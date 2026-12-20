@@ -1,10 +1,10 @@
 {
   "name": "dsh-page-reload",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": false,
   "license": "MIT",
   "type": "module",
-  "description": "在会话标题栏图标组里加一个「刷新」按钮：点一下重新加载整个界面，让会话列表、工作区等状态立刻从磁盘重扫（桌面端原生刷新入口）。",
+  "description": "在会话标题栏图标组里加一个「刷新」按钮：重新加载当前界面并重新连接 Host，重新拉取会话列表、工作区与设置等前端状态。不会重启 Host；未提交内容可能丢失。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -41,7 +41,15 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.3.0-rc.1"
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node --test test/plugin.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "dsh": {
     "bundle": {

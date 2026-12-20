@@ -1,30 +1,42 @@
 /**
  * dsh-page-reload — client half.
  *
- * 会话标题栏右侧的图标组里多一个「↻ 刷新」按钮：点一下重新加载整个页面，
- * 会话列表、工作区、设置都会从磁盘和 Host 重新拉一遍。
- * 桌面端原本没有刷新入口（F5 / Ctrl+R 都未绑定），这个按钮补上这一操作。
+ * Adds a reload control to the session header. Clicking reloads the page
+ * through the browser; the Host keeps running. Transient page state can be
+ * lost, so the control warns about that in its accessible description and
+ * documentation.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-page-reload',
-  factory: function (require) {
+  factory: function(require) {
     'use strict'
 
     var React = require('react')
     var h = React.createElement
     var NS = 'dsh-page-reload'
-    var SPIN_MS = 220
+    var SLOT = 'conversation.session.header.utilities'
+    var COOLDOWN_MS = 1000
+
+    var LOCALES = {
+      zh: {
+        title: '刷新页面（重新加载界面与会话列表）',
+        description: '重新加载当前页面并重新连接 Host；不会重启 Host，未提交的输入或未持久化的附件可能丢失。',
+      },
+      en: {
+        title: 'Reload the page (refreshes the UI and the session list)',
+        description: 'Reloads the current page and reconnects to the Host. The Host is not restarted; unsent input and unsaved attachments may be lost.',
+      },
+    }
 
     var CSS = [
       '.dsh-page-reload{display:inline-flex;align-items:center;justify-content:center;',
       'width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;',
-      'color:var(--dsw-alias-label-secondary);cursor:pointer;',
-      'transition:background .12s ease,color .12s ease}',
+      'color:var(--dsw-alias-label-secondary);cursor:pointer;flex:none;',
+      'transition:background-color .12s ease,color .12s ease}',
       '.dsh-page-reload:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
       '.dsh-page-reload:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}',
-      '.dsh-page-reload[data-spinning="true"]{cursor:progress}',
-      '.dsh-page-reload[data-spinning="true"] svg{animation:dsh-refresh-spin .5s linear infinite}',
-      '@keyframes dsh-refresh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+      '.dsh-page-reload svg{display:block}',
+      '@media (prefers-reduced-motion:reduce){.dsh-page-reload{transition:none}}',
     ].join('')
 
     function Icon() {
@@ -40,6 +52,7 @@ window.__ModuleLoader__.load({
           strokeLinecap: 'round',
           strokeLinejoin: 'round',
           'aria-hidden': true,
+          focusable: 'false',
         },
         h('path', { d: 'M13.4 8a5.4 5.4 0 1 1-1.6-3.8' }),
         h('path', { d: 'M13.7 2.4v2.8H10.9' }),
@@ -48,29 +61,23 @@ window.__ModuleLoader__.load({
 
     function RefreshButton(props) {
       var t = props.t
-      var pair = React.useState(false)
-      var spinning = pair[0]
-      var setSpinning = pair[1]
+      var lastAttempt = React.useRef(0)
+      var label = t('title')
+      var description = t('description')
 
       function onClick() {
-        if (spinning) return
-        setSpinning(true)
-        var delay = SPIN_MS
+        var now = Date.now()
+        if (now - lastAttempt.current < COOLDOWN_MS) return
+        lastAttempt.current = now
         try {
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) delay = 0
+          window.location.reload()
         } catch (error) {
-          /* matchMedia unavailable: keep the default delay */
+          // If the browser refuses synchronously, keep the control retryable.
+          lastAttempt.current = 0
+          console.error('[dsh-page-reload] reload failed:', error)
         }
-        window.setTimeout(function () {
-          try {
-            window.location.reload()
-          } catch (error) {
-            /* reload refused: leave the page as is */
-          }
-        }, delay)
       }
 
-      var label = t('title')
       return h(
         React.Fragment,
         null,
@@ -80,9 +87,9 @@ window.__ModuleLoader__.load({
           {
             type: 'button',
             className: 'dsh-page-reload',
-            'data-spinning': spinning ? 'true' : 'false',
             title: label,
             'aria-label': label,
+            'aria-description': description,
             onClick: onClick,
           },
           h(Icon),
@@ -90,49 +97,16 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function fallbackTranslate() {
-      var zh = false
-      try {
-        zh = /^zh/i.test((document.documentElement.lang || '') + (navigator.language || ''))
-      } catch (error) {
-        zh = false
-      }
-      if (zh) return function () { return '刷新页面（重新加载界面与会话列表）' }
-      return function () { return 'Reload the page (refreshes the UI and the session list)' }
-    }
-
     return {
       inject: ['slots', 'locale'],
-      apply: function (ctx) {
-        var locale = (ctx && ctx.locale) || (typeof ctx.get === 'function' ? ctx.get('locale') : undefined)
-        var t = fallbackTranslate()
-
-        if (locale && typeof locale.register === 'function') {
-          ctx.effect(function () {
-            return locale.register(NS, {
-              zh: { title: '刷新页面（重新加载界面与会话列表）' },
-              en: { title: 'Reload the page (refreshes the UI and the session list)' },
-            })
-          })
-          if (typeof locale.bind === 'function') {
-            var bound = locale.bind(NS)
-            t = function (key) { return bound(key) }
-          }
-        }
-
-        var translate = t
-        function Bound(props) {
-          return h(RefreshButton, { wide: props && props.wide, t: translate })
-        }
-
-        ctx.slots.inject('conversation.session.header.utilities', function () {
+      apply: function(ctx) {
+        ctx.effect(function() {
+          return ctx.locale.register(NS, LOCALES)
+        })
+        ctx.slots.inject(SLOT, function() {
           return ctx.slots.register(
-            {
-              name: 'conversation.session.header.utilities',
-              id: 'dsh-page-reload',
-              order: -20,
-            },
-            Bound,
+            { name: SLOT, id: NS, order: -20, locale: NS },
+            RefreshButton,
           )
         })
       },
