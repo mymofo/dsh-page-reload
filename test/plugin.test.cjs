@@ -167,11 +167,11 @@ function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-test('manifest is 1.0.6 with bounded DSH range, tests, and isolated dev dependencies', () => {
+test('manifest is 1.0.7 with DSH 0.4.x coverage, tests, and isolated dev dependencies', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
-  assert.equal(pkg.version, '1.0.6')
+  assert.equal(pkg.version, '1.0.7')
   assert.equal(pkg.engines.node, '>=20')
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4')
+  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.5.0-0')
   assert.equal(pkg.scripts.test, 'node --test test/plugin.test.cjs')
   assert.deepEqual(pkg.devDependencies, {
     jsdom: '24.1.3',

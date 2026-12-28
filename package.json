@@ -1,6 +1,6 @@
 {
   "name": "dsh-page-reload",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": false,
   "license": "MIT",
   "type": "module",
@@ -41,7 +41,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.4"
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test test/plugin.test.cjs"
